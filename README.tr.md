@@ -1,139 +1,108 @@
-<div align="center">
-
-<img src="public/icon.png" width="96" alt="Notlok simgesi" />
-
 # Notlok
 
-**Sesli notlar, kendi bilgisayarınızda yazıya dökülür.**
+Notlok, macOS ve Windows'ta toplantıları, dersleri ve sesli notları bilgisayarınızda yazıya döker. Mikrofonla sistem sesini birleştirdiği için görüşmenin iki tarafını da aynı metinden takip edebilirsiniz. Metni kopyalayabilir veya yerel ya da uzak bir modelle özetleyebilirsiniz.
 
-Toplantıyı ya da dersi kaydedin, yazıyı kayıt sürerken okuyun,<br />
-seçtiğiniz AI modeliyle özete çevirin.
+[2.0.6 sürümünü indir](https://github.com/ssilistre/Notlok/releases/tag/v2.0.6) · [3.0'ı kaynaktan derle](#kaynaktan-derleme) · [English](README.md)
 
-[![Build](https://github.com/ssilistre/Notlok/actions/workflows/build.yml/badge.svg)](https://github.com/ssilistre/Notlok/actions/workflows/build.yml)
-[![Sürüm](https://img.shields.io/github/v/release/ssilistre/Notlok?label=s%C3%BCr%C3%BCm)](https://github.com/ssilistre/Notlok/releases/latest)
-[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
-![Platformlar](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
+**Hangi sürümü seçmeliyim?** 2.0.6'nın ücretsiz sürümünde her kayıt bir dakikayla sınırlı. Geçmiş ve AI raporları için Premium gerekiyor. [Henüz yayımlanmamış 3.0 sürümü](CHANGELOG.md) bu kısıtlamaları kaldırıyor. Aşağıdaki özellikleri kullanmak için 3.0'ı kaynak koddan derleyin.
 
-[English](README.md) · **Türkçe**
-
-</div>
-
-<p align="center">
-  <img src="docs/record-tr.jpg" width="49%" alt="Canlı yazıyla kayıt ekranı" />
-  <img src="docs/history-tr.jpg" width="49%" alt="AI raporuyla kaydedilmiş bir kayıt" />
-</p>
-
-## Neden Notlok
-
-- **Sesiniz sizde kalır.** Konuşmayı bilgisayarınızdaki [Whisper](https://github.com/ggerganov/whisper.cpp) tanır. Hesap yok, bulut yok, yükleme yok.
-- **Görüşmenin iki tarafı da.** Mikrofon ve sistem sesi birlikte, sırasıyla kaydedilir.
-- **Konuşurken yazı.** Yazı kayıt sürerken yaklaşık 20 saniyede bir uzar.
-- **Rapor sizin seçtiğiniz yerden.** Özet, OpenAI uyumlu herhangi bir sunucudan gelir: OpenRouter, Google Gemini ya da bilgisayarınızdan hiç çıkmayan yerel Ollama ve LM Studio.
-- **Hiçbir şey kaybolmaz.** Kayıt, yazıya dökülen her bölümden sonra diske yazılır.
-- **Ücretsiz ve açık kaynak.** MIT lisanslı. Türkçe ve İngilizce arayüz, açık ve koyu tema.
-
-## Kurulum
-
-Kurulum dosyasını [son sürüm sayfasından](https://github.com/ssilistre/Notlok/releases/latest) indirin.
-
-| Sistem | Dosya |
+| Sistem | 2.0.6 kurulum dosyası |
 | --- | --- |
-| macOS 13 ve üzeri, Apple Silicon | `.dmg` |
-| Windows 10 / 11, 64 bit | `.msi` ya da `.exe` |
+| Apple Silicon işlemcili Mac, macOS 13 ve üzeri | [Disk görüntüsü (.dmg)](https://github.com/ssilistre/Notlok/releases/download/v2.0.6/Notlok_2.0.6_aarch64.dmg) |
+| Windows 10 veya 11, 64 bit (x64) | [Kurulum sihirbazı (.exe)](https://github.com/ssilistre/Notlok/releases/download/v2.0.6/Notlok_2.0.6_x64-setup.exe) veya [kurulum paketi (.msi)](https://github.com/ssilistre/Notlok/releases/download/v2.0.6/Notlok_2.0.6_x64_en-US.msi) |
 
-macOS paketi Apple noter onayından geçmemiştir. macOS "uygulama hasarlı" derse şu komutu bir kez çalıştırın:
+<details>
+<summary>macOS paketini açarken “uygulama hasarlı” uyarısı</summary>
+
+macOS uygulaması Apple'ın noter onayından geçmedi. macOS, Notlok'un hasarlı olduğunu söylüyorsa önce dosyayı nereden indirdiğinizi kontrol edin. Aşağıdaki komut, Uygulamalar klasöründeki Notlok'tan karantina işareti dahil tüm genişletilmiş öznitelikleri kaldırır. Yalnızca yüklediğiniz kopyaya güveniyorsanız bir kez çalıştırın.
 
 ```sh
 xattr -cr /Applications/Notlok.app
 ```
 
-## Nasıl çalışır
+</details>
 
-1. **Model seçin.** Notlok ilk açılışta bir konuşma tanıma modeli indirmeyi önerir.
-2. **Kayda basın.** Yazı siz konuşurken belirir. macOS'ta sistem sesi için Ekran Kaydı izni gerekir.
-3. **Rapor oluşturun** (isteğe bağlı). Ayarlar'da bir sunucu ve model seçin, sonra herhangi bir kayıtta *Rapor oluştur*'a basın.
+## 3.0 ile ilk kaydınız
 
-## Modeller
+<p>
+  <img src="docs/record-tr.jpg" width="49%" alt="Kayıt ekranında sürüm planlama toplantısı sürerken beliren metin" />
+  <img src="docs/history-tr.jpg" width="49%" alt="Geçmiş ekranında toplantı metni, özet, kararlar ve yapılacak iki iş" />
+</p>
 
-| Model | İndirme | |
-| --- | --- | --- |
-| Tiny | 77 MB | Yavaş bilgisayarda hızlı bir deneme için. |
-| Base | 147 MB | |
-| Small | 487 MB | |
-| Large v3 Turbo (sıkıştırılmış) | 574 MB | **Önerilen.** Turbo modelin üçte bir boyutundaki hâli. |
-| Medium | 1,5 GB | |
-| Large v3 Turbo | 1,6 GB | |
-| Large v3 | 3,1 GB | En doğru ve en yavaş model. |
+1. **Konuşma tanıma modelini indirin.** İlk ekranda Notlok, 574 MB boyutundaki **Large v3 Turbo (compact)** modelini önerir. Model belleğe yüklendiğinde kayıt düğmesi etkinleşir. [Whisper](https://github.com/ggerganov/whisper.cpp) konuşmayı çevrimdışı yazıya döker. Bunun için hesap veya AI sunucusu gerekmez.
+2. **Ses kaynağını seçin.** Mikrofona erişim izni verin ve **Ayarlar** ekranından mikrofonunuzu seçin. **Sistem sesini de kaydet** seçeneğini görüşmeler için açık tutun, sesli not alırken kapatın. macOS'ta sistem sesi için Ekran Kaydı izni gerekir. İzni verdikten sonra Notlok'u yeniden açın.
+3. **Kaydı başlatın.** “Kayıt ekranını sadeleştirmeye karar verdik. Test planı cuma günü hazır olacak.” diyerek deneyin. Metin yaklaşık 20 saniyede bir ekrana gelir. Kısa bir not için beklemeniz gerekmez. **Kaydı durdur** düğmesine bastığınızda son bölüm de yazıya dökülür.
+4. **Metni kopyalayın** veya daha sonra **Geçmiş** sekmesinden açın. Notlok metnin her yeni bölümünü diske kaydeder. Ses yalnızca bellekte işlendiği için sonradan dinleyebileceğiniz bir ses dosyası oluşmaz.
 
-Modeller [Hugging Face'teki ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) deposundan iner ve uygulamanın veri klasöründe tutulur.
+**Ayarlar**'da konuşma dilini Türkçe ya da İngilizce olarak ayarlayabilir veya otomatik dil algılamayı açabilirsiniz. Arayüz Türkçe ve İngilizcedir. Açık ya da koyu temayı seçebilir veya sistem temasını kullanabilirsiniz.
 
-## AI raporu
+<details>
+<summary>Yedi Whisper modelinin indirme boyutları</summary>
+
+| Model | İndirme |
+| --- | --- |
+| Tiny | 77 MB |
+| Base | 147 MB |
+| Small | 487 MB |
+| Large v3 Turbo (compact, sıkıştırılmış) | 574 MB |
+| Medium | 1,5 GB |
+| Large v3 Turbo | 1,6 GB |
+| Large v3 | 3,1 GB |
+
+Daha küçük bir dosyayla başlamak için **Diğer modeller** üzerinden **Tiny**'yi seçin. Notlok seçtiğiniz modelleri [Hugging Face'teki ggerganov/whisper.cpp deposundan](https://huggingface.co/ggerganov/whisper.cpp) indirip uygulama verileri içindeki `models` klasörüne kaydeder.
+
+</details>
+
+## Metinden rapor oluşturma
+
+Rapor oluşturmak isteğe bağlıdır. Whisper konuşmayı yazıya döker. Rapor istediğinizde ikinci bir model bu metni işler.
+
+1. **Ayarlar**'da bir sunucu seçin ve gerekiyorsa API anahtarını kaydedin. Yerel sunucu kullanacaksanız sunucuyu başlatıp bir model yükleyin.
+2. Listeden bir model seçin. Liste boşsa modelin kimliğini yazın. Sunucu adresini değiştirdiğinizde modeli yeniden seçmeniz gerekir.
+3. Örnekteki test planının ne zamana yetişmesi gerektiğini görmek için **Yapılacaklar** seçeneğini kullanın. Kararlar için **Toplantı özeti**, ders kaydı için **Ders notu** seçeneğini deneyin. Talimatı düzenleyebilirsiniz.
+4. Kaydı açıp **Rapor oluştur** düğmesine basın. Paylaşmadan önce raporu kayıt metniyle karşılaştırın.
 
 | Sunucu | Adres | API anahtarı |
 | --- | --- | --- |
-| OpenRouter | `https://openrouter.ai/api/v1` | gerekli |
-| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | gerekli |
-| Ollama (yerel) | `http://localhost:11434/v1` | gerekmez |
-| LM Studio (yerel) | `http://localhost:1234/v1` | gerekmez |
+| Ollama | `http://localhost:11434/v1` | İsteğe bağlı |
+| LM Studio | `http://localhost:1234/v1` | İsteğe bağlı |
+| OpenRouter | `https://openrouter.ai/api/v1` | Gerekli |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Gerekli |
 
-OpenAI chat completions arayüzünü konuşan başka bir sunucunun adresi de elle yazılabilir.
+OpenAI Chat Completions API'sini destekleyen başka bir sunucunun temel adresini de girebilirsiniz. Uzak sunucular için HTTPS gerekir. Düz HTTP yalnızca `localhost` veya geri döngü adresleriyle çalışır.
 
-## Gizlilik
+## Verileriniz nereye gider?
 
-| | Nereye gider |
-| --- | --- |
-| Ses | Hiçbir yere. Bellekte yazıya dökülür, diske yazılmaz. |
-| Yazılar ve raporlar | Bilgisayarınızda, uygulamanın veri klasöründeki bir dosyaya. |
-| API anahtarları | Sistem anahtarlığına (macOS Anahtar Zinciri, Windows Kimlik Bilgileri Yöneticisi). |
-| Rapor istediğiniz yazı | Seçtiğiniz sunucuya, https üzerinden. Düz `http` yalnız aynı bilgisayardaki sunucu için kabul edilir. |
+- **Kayıtlar.** Ses bellekte işlenir. Metinler ve raporlar uygulamanın veri klasöründeki `history.json` dosyasında saklanır. **Geçmiş** sekmesinde tek bir kaydı silebilir veya **Tümünü sil** seçeneğini kullanabilirsiniz.
+- **Raporlar.** **Rapor oluştur** düğmesine bastığınızda Notlok metni ve talimatı seçtiğiniz sunucuya gönderir. Metnin bilgisayarınızda kalması için aynı bilgisayarda çalışan bir model seçin.
+- **API anahtarları.** Notlok anahtarları macOS Anahtar Zinciri'ne veya Windows Kimlik Bilgileri Yöneticisi'ne kaydeder. 3.0 ilk açılışta 2.x sürümündeki geçmişi ve anahtarları içe aktarır.
+- **Diğer bağlantılar.** Notlok konuşma tanıma modellerini Hugging Face'ten indirir. Model listesi için ayarladığınız sunucuya, sürüm kontrolü için GitHub'a bağlanır.
 
-Bunların dışında Notlok seçtiğiniz modelleri Hugging Face'ten indirir, ayarladığınız AI sunucusundan model listesini ister ve GitHub'a yeni sürüm olup olmadığını sorar.
+## Kaynaktan derleme
 
-## Geliştirme
-
-Node.js 22 ve kararlı Rust gerekir. macOS'ta ayrıca Xcode komut satırı araçları; Windows'ta MSVC derleme araçları, CMake ve LLVM.
+Node.js 22 ve kararlı Rust sürümünü kurun. macOS'ta ayrıca Xcode komut satırı araçları, Windows'ta MSVC derleme araçları, CMake ve LLVM gerekir. Şu komutları deponun kök dizininde çalıştırın.
 
 ```sh
 npm ci
-npm run tauri dev      # uygulamayı çalıştır
-npm run tauri build    # kurulum dosyasını üret
+npm run tauri dev
 ```
 
-### Denetimler
+Kurulum dosyasını üretmek için `npm run tauri build` çalıştırın.
+
+<details>
+<summary>Geliştirme, denetimler ve sürüm çıkarma</summary>
+
+[React arayüzünün](src/) [testleri](tests/) Vitest ile çalışır. [Rust çekirdeğindeki](src-tauri/core/) ses karıştırma, geçmiş, model seçimi ve rapor isteklerini [test etmek](src-tauri/core/tests/) için ses donanımı gerekmez. [Tauri uygulaması](src-tauri/src/) sistem sesini yakalamak için macOS'ta [Swift köprüsünü](src-tauri/swift/), Windows'ta WASAPI geri döngüsünü kullanır.
+
+Biçim, Clippy, TypeScript ve Biome denetimleri için `make olc` çalıştırın. Pull request açmadan önce Rust ve arayüz testleriyle arayüz derlemesini de içeren tam denetimi çalıştırın.
 
 ```sh
-make qa                 # her şey Docker içinde, makinenize bir şey kurulmaz
-make qa RUST= NODE=     # aynısı, yerel Rust ve Node ile
+make qa                # Docker ile
+make qa RUST= NODE=    # Yerel Rust ve Node.js ile
 ```
 
-`make qa` biçimlendiricileri, Clippy'yi, tür denetimini, Biome'u ve tüm testleri koşar, sonra arayüzü derler. `make olc` bunun testsiz, hızlı yarısıdır.
+[GitHub Actions](.github/workflows/build.yml) her pull request için masaüstü uygulamasını macOS ve Windows'ta derler. Proje sorumluları [prepare-release.sh](prepare-release.sh) ile sürüm numaralarını günceller, commit ve etiket oluşturur. Sürüm etiketi gönderilince kurulum dosyaları taslak bir sürüme eklenir. Disk görüntüsünü [notarize.sh](notarize.sh) ile noter onayından geçirmek için Apple geliştirici hesabı gerekir.
 
-### Dizin yapısı
+</details>
 
-```
-src/                  arayüz (React + TypeScript)
-tests/                arayüz testleri (Vitest)
-src-tauri/core/       donanımsız mantık: ses karıştırma, geçmiş, AI istekleri, model listesi
-src-tauri/core/tests/ bu mantığın testleri
-src-tauri/src/        Tauri uygulaması: komutlar, ses yakalama, macOS köprüsü
-src-tauri/swift/      macOS'ta sistem sesi yakalama (ScreenCaptureKit)
-```
-
-`core` paketi ses aygıtına da Tauri'ye de bağlı değildir; testleri her yerde koşar. Onu saran uygulama paketi yalnız doğru ses altyapısı olan sistemde derlenir; GitHub Actions her pull request'te macOS ve Windows'ta derler.
-
-### Sürüm çıkarma
-
-```sh
-./prepare-release.sh 3.0.1
-git push origin main --tags
-```
-
-GitHub Actions kurulum dosyalarını üretir ve taslak bir sürüme ekler. Apple geliştirici hesabınız varsa `notarize.sh` macOS `.dmg` dosyasını noter onayından geçirir.
-
-## Katkı
-
-Hata kayıtları ve pull request'ler memnuniyetle karşılanır. Açmadan önce `make qa` çalıştırın.
-
-## Lisans
-
-[MIT](LICENSE)
+Hata bildirebilir veya pull request açabilirsiniz. Notlok'un kaynak kodu [MIT lisansı](LICENSE) ile sunulur.

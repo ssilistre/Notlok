@@ -1,139 +1,108 @@
-<div align="center">
-
-<img src="public/icon.png" width="96" alt="Notlok icon" />
-
 # Notlok
 
-**Voice notes, written down on your own computer.**
+Notlok transcribes meetings, lectures and voice memos on macOS and Windows. It mixes your microphone and system audio into one transcript so you can follow both sides of a call. Copy the text or ask a local or hosted model for a summary.
 
-Record a meeting or a lecture, read the transcript while it is still running,<br />
-and turn it into a summary with the AI model you choose.
+[Download v2.0.6](https://github.com/ssilistre/Notlok/releases/tag/v2.0.6) · [Build 3.0 from source](#build-from-source) · [Türkçe](README.tr.md)
 
-[![Build](https://github.com/ssilistre/Notlok/actions/workflows/build.yml/badge.svg)](https://github.com/ssilistre/Notlok/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/ssilistre/Notlok)](https://github.com/ssilistre/Notlok/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
+**Which version should I use?** The free edition of v2.0.6 limits recordings to one minute. History and AI reports require Premium. The [unreleased 3.0 rewrite](CHANGELOG.md) removes those limits. Build from source to use the features shown below.
 
-**English** · [Türkçe](README.tr.md)
-
-</div>
-
-<p align="center">
-  <img src="docs/record-en.jpg" width="49%" alt="Recording with the live transcript" />
-  <img src="docs/history-en.jpg" width="49%" alt="A saved recording with its AI report" />
-</p>
-
-## Why Notlok
-
-- **Your audio stays with you.** Speech is recognised by [Whisper](https://github.com/ggerganov/whisper.cpp) on your machine. No account, no cloud, no upload.
-- **Both sides of a call.** The microphone and the system audio are recorded together, in order.
-- **Text while you talk.** The transcript grows about every 20 seconds, during the recording.
-- **Reports on your terms.** Summaries come from any OpenAI-compatible server: OpenRouter, Google Gemini, or a local Ollama or LM Studio that never leaves your computer.
-- **Nothing gets lost.** A recording is saved after every transcribed part.
-- **Free and open source.** MIT licensed. Turkish and English interface, light and dark theme.
-
-## Install
-
-Download the installer from the [latest release](https://github.com/ssilistre/Notlok/releases/latest).
-
-| System | File |
+| System | v2.0.6 installer |
 | --- | --- |
-| macOS 13 or newer, Apple Silicon | `.dmg` |
-| Windows 10 / 11, 64-bit | `.msi` or `.exe` |
+| macOS 13 or later on Apple silicon | [Disk image (.dmg)](https://github.com/ssilistre/Notlok/releases/download/v2.0.6/Notlok_2.0.6_aarch64.dmg) |
+| Windows 10 or 11 on x64 | [Setup (.exe)](https://github.com/ssilistre/Notlok/releases/download/v2.0.6/Notlok_2.0.6_x64-setup.exe) or [Installer (.msi)](https://github.com/ssilistre/Notlok/releases/download/v2.0.6/Notlok_2.0.6_x64_en-US.msi) |
 
-The macOS build is not notarized by Apple. If macOS says the app is damaged, run this once:
+<details>
+<summary>macOS download and the “damaged app” warning</summary>
+
+The macOS app is not notarized by Apple. If macOS reports that Notlok is damaged, check the download source before proceeding. The following one-time workaround removes all extended attributes, including quarantine, from the app in Applications. Only use it if you trust the copy you installed.
 
 ```sh
 xattr -cr /Applications/Notlok.app
 ```
 
-## How it works
+</details>
 
-1. **Pick a model.** On first start Notlok offers to download a speech recognition model.
-2. **Press record.** The text appears while you speak. On macOS, system audio needs the Screen Recording permission.
-3. **Create a report** (optional). Choose a server and a model in Settings, then press *Create report* on any recording.
+## Your first recording in 3.0
 
-## Models
+<p>
+  <img src="docs/record-en.jpg" width="49%" alt="The Record tab shows the live transcript of a release planning meeting" />
+  <img src="docs/history-en.jpg" width="49%" alt="History shows the transcript alongside a summary, decisions and two action items" />
+</p>
 
-| Model | Download | |
-| --- | --- | --- |
-| Tiny | 77 MB | A quick try on a slow computer. |
-| Base | 147 MB | |
-| Small | 487 MB | |
-| Large v3 Turbo (quantized) | 574 MB | **Recommended.** The turbo model at a third of its size. |
-| Medium | 1.5 GB | |
-| Large v3 Turbo | 1.6 GB | |
-| Large v3 | 3.1 GB | The most accurate, and the slowest. |
+1. **Download a speech model.** The first screen suggests **Large v3 Turbo (compact)**, a 574 MB download. Once the model loads, the record button becomes available. [Whisper](https://github.com/ggerganov/whisper.cpp) can then transcribe offline without an account or an AI server.
+2. **Choose what to capture.** Allow microphone access and select your microphone in **Settings**. Leave **Record system audio too** on for a call, or turn it off for a voice memo. On macOS, system audio needs Screen Recording permission. Reopen Notlok after granting it.
+3. **Start recording.** Try saying “We agreed to simplify the recording screen. The test plan is due Friday.” Text appears about every 20 seconds. Press **Stop recording** to transcribe the final part, even if you only spoke for a few seconds.
+4. **Copy the text** or open it again in **History**. Notlok saves each new section of text as it appears. Audio stays in memory, so there is no audio file to replay.
 
-Models come from [ggerganov/whisper.cpp on Hugging Face](https://huggingface.co/ggerganov/whisper.cpp) and are kept in the app's data folder.
+In **Settings** you can set the spoken language to English, Turkish or automatic detection. The interface is available in English and Turkish with light, dark and system themes.
 
-## AI reports
+<details>
+<summary>Compare the seven Whisper downloads</summary>
 
-| Server | Address | API key |
-| --- | --- | --- |
-| OpenRouter | `https://openrouter.ai/api/v1` | required |
-| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | required |
-| Ollama (local) | `http://localhost:11434/v1` | not needed |
-| LM Studio (local) | `http://localhost:1234/v1` | not needed |
-
-Any other server that speaks the OpenAI chat completions API can be typed in.
-
-## Privacy
-
-| | Where it goes |
+| Model | Download |
 | --- | --- |
-| Audio | Nowhere. It is transcribed in memory and never written to disk. |
-| Transcripts and reports | A file in the app's data folder on your computer. |
-| API keys | The system keychain (macOS Keychain, Windows Credential Manager). |
-| A transcript you ask a report for | The server you chose, over https. Plain `http` is accepted only for a server on the same computer. |
+| Tiny | 77 MB |
+| Base | 147 MB |
+| Small | 487 MB |
+| Large v3 Turbo (compact, quantized) | 574 MB |
+| Medium | 1.5 GB |
+| Large v3 Turbo | 1.6 GB |
+| Large v3 | 3.1 GB |
 
-Besides that, Notlok downloads the models you pick from Hugging Face, asks the AI server you set up for its model list, and asks GitHub whether a newer version exists.
+For a smaller first download, select **Other models** and choose **Tiny**. Notlok downloads the models you choose from [ggerganov/whisper.cpp on Hugging Face](https://huggingface.co/ggerganov/whisper.cpp) into the `models` directory in its app data folder.
 
-## Development
+</details>
 
-You need Node.js 22 and stable Rust. On macOS also the Xcode command line tools; on Windows the MSVC build tools, CMake and LLVM.
+## Turn a transcript into a report
+
+Reports are optional. The speech model handles transcription. A second model reads the transcript when you ask for a report.
+
+1. Pick a server in **Settings** and save an API key if required. For a local server, start it with a model loaded.
+2. Select a model or type its ID if the list is empty. Changing the server address clears the model selection.
+3. Choose **Action items** to extract the Friday deadline from the sample memo. Try **Meeting summary** to include decisions or **Lecture notes** for a class. You can edit the instruction.
+4. Open a transcript and select **Create report**. Check the result against the original text before sharing it.
+
+| Server | Base URL | API key |
+| --- | --- | --- |
+| Ollama | `http://localhost:11434/v1` | Optional |
+| LM Studio | `http://localhost:1234/v1` | Optional |
+| OpenRouter | `https://openrouter.ai/api/v1` | Required |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | Required |
+
+You can also enter a custom base URL for a server that supports the OpenAI Chat Completions API. Remote addresses require HTTPS. Plain HTTP works only with `localhost` or a loopback address.
+
+## Where your data goes
+
+- **Recordings.** Audio is processed in memory. Transcripts and reports live in `history.json` in the app data folder. In **History**, you can delete one entry or choose **Delete all**.
+- **Reports.** When you select **Create report**, Notlok sends the transcript and instruction to the selected server. To keep the text on your computer, use a model running on it.
+- **API keys.** Notlok stores keys in macOS Keychain or Windows Credential Manager. On first launch, 3.0 imports existing 2.x history and keys.
+- **Other connections.** Notlok downloads speech models from Hugging Face, asks the configured server for its model list and checks GitHub for updates.
+
+## Build from source
+
+Install Node.js 22 and stable Rust. On macOS you also need the Xcode Command Line Tools. On Windows install the MSVC build tools, CMake and LLVM. Run these commands from the repository root.
 
 ```sh
 npm ci
-npm run tauri dev      # run the app
-npm run tauri build    # build the installer
+npm run tauri dev
 ```
 
-### Checks
+To build the installer, run `npm run tauri build`.
+
+<details>
+<summary>Development, checks and releases</summary>
+
+The [React interface](src/) has [Vitest tests](tests/). The [Rust core](src-tauri/core/) and [its tests](src-tauri/core/tests/) cover audio mixing, history, model selection and report requests without audio hardware. The [Tauri app](src-tauri/src/) captures system audio through the [Swift bridge](src-tauri/swift/) on macOS and WASAPI loopback on Windows.
+
+Run `make olc` for formatting, Clippy, TypeScript and Biome. Before opening a pull request, run the full checks, including Rust and frontend tests and a frontend build.
 
 ```sh
-make qa                 # everything in Docker, nothing installed on your machine
-make qa RUST= NODE=     # the same with your local Rust and Node
+make qa                # Docker
+make qa RUST= NODE=    # Local Rust and Node.js
 ```
 
-`make qa` runs the formatters, Clippy, the type check, Biome and all tests, then builds the interface. `make olc` is the quick half of it, without the tests.
+[GitHub Actions](.github/workflows/build.yml) builds the desktop app on macOS and Windows for pull requests. Maintainers use [prepare-release.sh](prepare-release.sh) to update versions, commit and tag. Pushing a version tag builds installers for a draft release. [notarize.sh](notarize.sh) requires an Apple developer account to notarize a disk image.
 
-### Layout
+</details>
 
-```
-src/                  interface (React + TypeScript)
-tests/                interface tests (Vitest)
-src-tauri/core/       logic without hardware: audio mixing, history, AI requests, model list
-src-tauri/core/tests/ its tests
-src-tauri/src/        the Tauri app: commands, audio capture, macOS bridge
-src-tauri/swift/      system audio capture on macOS (ScreenCaptureKit)
-```
-
-The `core` crate depends on neither audio devices nor Tauri, so its tests run anywhere. The app crate around it compiles only on a system with the right audio stack; GitHub Actions builds it on macOS and Windows for every pull request.
-
-### Releasing
-
-```sh
-./prepare-release.sh 3.0.1
-git push origin main --tags
-```
-
-GitHub Actions builds the installers and attaches them to a draft release. `notarize.sh` notarizes a macOS `.dmg` if you have an Apple developer account.
-
-## Contributing
-
-Issues and pull requests are welcome. Run `make qa` before you open one.
-
-## License
-
-[MIT](LICENSE)
+Issues and pull requests are welcome. Notlok's source code is available under the [MIT License](LICENSE).
