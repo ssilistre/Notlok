@@ -9,8 +9,8 @@
 Toplantıyı ya da dersi kaydedin, yazıyı kayıt sürerken okuyun,<br />
 seçtiğiniz AI modeliyle özete çevirin.
 
-[![Build](https://github.com/unkownpr/Notlok/actions/workflows/build.yml/badge.svg)](https://github.com/unkownpr/Notlok/actions/workflows/build.yml)
-[![Sürüm](https://img.shields.io/github/v/release/unkownpr/Notlok?label=s%C3%BCr%C3%BCm)](https://github.com/unkownpr/Notlok/releases/latest)
+[![Build](https://github.com/ssilistre/Notlok/actions/workflows/build.yml/badge.svg)](https://github.com/ssilistre/Notlok/actions/workflows/build.yml)
+[![Sürüm](https://img.shields.io/github/v/release/ssilistre/Notlok?label=s%C3%BCr%C3%BCm)](https://github.com/ssilistre/Notlok/releases/latest)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
 ![Platformlar](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
 
@@ -34,7 +34,7 @@ seçtiğiniz AI modeliyle özete çevirin.
 
 ## Kurulum
 
-Kurulum dosyasını [son sürüm sayfasından](https://github.com/unkownpr/Notlok/releases/latest) indirin.
+Kurulum dosyasını [son sürüm sayfasından](https://github.com/ssilistre/Notlok/releases/latest) indirin.
 
 | Sistem | Dosya |
 | --- | --- |
