@@ -9,8 +9,8 @@
 Record a meeting or a lecture, read the transcript while it is still running,<br />
 and turn it into a summary with the AI model you choose.
 
-[![Build](https://github.com/unkownpr/Notlok/actions/workflows/build.yml/badge.svg)](https://github.com/unkownpr/Notlok/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/unkownpr/Notlok)](https://github.com/unkownpr/Notlok/releases/latest)
+[![Build](https://github.com/ssilistre/Notlok/actions/workflows/build.yml/badge.svg)](https://github.com/ssilistre/Notlok/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/ssilistre/Notlok)](https://github.com/ssilistre/Notlok/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
 
@@ -34,7 +34,7 @@ and turn it into a summary with the AI model you choose.
 
 ## Install
 
-Download the installer from the [latest release](https://github.com/unkownpr/Notlok/releases/latest).
+Download the installer from the [latest release](https://github.com/ssilistre/Notlok/releases/latest).
 
 | System | File |
 | --- | --- |
